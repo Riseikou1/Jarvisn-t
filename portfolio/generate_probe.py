@@ -18,6 +18,7 @@ def main():
     parser.add_argument("stage", choices=["base", "chat"])
     parser.add_argument("--cache", type=Path, default=Path.home() / ".cache/jarvisnt")
     parser.add_argument("--max-tokens", type=int, default=24)
+    parser.add_argument("--prompt", default="Explain gravity in one sentence.")
     args = parser.parse_args()
     torch.set_num_threads(4)
     directory, step = ("base_checkpoints", 5568) if args.stage == "base" else ("chatsft_checkpoints", 467)
@@ -30,7 +31,7 @@ def main():
     model.eval()
     tokenizer = RustBPETokenizer.from_directory(str(args.cache / "tokenizer"))
     engine = Engine(model, tokenizer)
-    prompt = "Explain gravity in one sentence."
+    prompt = args.prompt
     if args.stage == "base":
         tokens = tokenizer.encode(prompt, prepend=tokenizer.get_bos_token_id())
     else:

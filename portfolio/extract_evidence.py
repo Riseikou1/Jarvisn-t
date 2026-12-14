@@ -29,6 +29,8 @@ def inspect_checkpoints(root):
         ("chat", "chatsft_checkpoints", 467),
         ("custom", "customsft_checkpoints", 100),
     ]:
+        if label == "custom" and not (root / directory / "d24" / f"model_{step:06}.pt").is_file():
+            continue
         meta, path, tensors = checkpoint(root, directory, step)
         config = GPTConfig(**meta["model_config"])
         with torch.device("meta"):
@@ -88,6 +90,12 @@ def parse_logs(artifacts):
     core, chatcore_cat = re.search(
         r"Step 00467 \| ChatCORE: ([\d.]+) \| ChatCORE_cat: ([\d.]+)", log
     ).groups()
+    standalone_train, standalone_val = re.search(
+        r"^train bpb: ([\d.]+)\nval bpb: ([\d.]+)", log, re.M
+    ).groups()
+    cli_failure = re.search(
+        r"^User: i mean i ate 4 of them sry\n\nAssistant: (.+?)<\|assistant_end\|>", log, re.M
+    ).group(1)
     csv_path = artifacts / "base_eval/base_model_005568.csv"
     base_rows = {}
     for name, accuracy, centered in list(csv.reader(csv_path.read_text().splitlines()))[1:]:
@@ -97,7 +105,12 @@ def parse_logs(artifacts):
     return {
         "train": train, "validation_bpb": valid, "peak_allocated_mib": peak_mib,
         "chat_metrics": chat_metrics, "chatcore": float(core), "chatcore_categorical": float(chatcore_cat),
-        "base_metrics": base_rows, "base_in_run_core": 0.25591,
+        "base_metrics": base_rows,
+        "base_in_run_core": float(re.search(r"wandb:\s+core_metric ([\d.]+)", log).group(1)),
+        "base_logged_flops": int(re.search(r"wandb:\s+total_training_flops (\d+)", log).group(1)),
+        "base_standalone_bpb": {"train": float(standalone_train), "validation": float(standalone_val)},
+        "chat_training_rows": int(re.search(r"^Training mixture: ([\d,]+) rows", log, re.M).group(1).replace(",", "")),
+        "chat_cli_arithmetic_response": cli_failure,
         "source_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (path, csv_path)},
     }
 

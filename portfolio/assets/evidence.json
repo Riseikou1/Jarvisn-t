@@ -4151,6 +4151,13 @@
       }
     },
     "base_in_run_core": 0.25591,
+    "base_logged_flops": 2314207895035576320,
+    "base_standalone_bpb": {
+      "train": 0.719452,
+      "validation": 0.71883
+    },
+    "chat_training_rows": 793207,
+    "chat_cli_arithmetic_response": "You ate 4 of the 9 apples, so you have 9 - 4 = 6 apples left.",
     "source_sha256": {
       "jarvisnt-chatsft-eval.log": "33e0328cfc7081972ffeed01913bdc945360738ec7aaaa186c63d2ea4e8527fe",
       "base_model_005568.csv": "13692371bf40cd458ca453206c5fea95617e93509a4835dd2371fefb52662aa2"

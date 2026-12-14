@@ -1,0 +1,1 @@
+{"stage": "base", "checkpoint_step": 5568, "prompt": "Explain gravity in one sentence.", "temperature": 0, "max_new_tokens": 32, "generated_tokens": 32, "response": " Gravity is the force that attracts objects to each other. It is the force that keeps the Earth in orbit around the Sun. Gravity is the force that keeps the", "local_elapsed_seconds": 6.457}

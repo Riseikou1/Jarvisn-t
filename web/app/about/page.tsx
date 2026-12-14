@@ -22,7 +22,7 @@ export default function About() {
     </section>
     <section id="portfolio" className="project-portfolio section-rule" aria-labelledby="portfolio-title">
       <div>
-        <p className="kicker">PDF · 3 pages · 1.3 MB</p>
+        <p className="kicker">PDF · 12 pages</p>
         <h2 id="portfolio-title">{siteConfig.name} portfolio</h2>
         <p className="lede">See how I trained and evaluated a model with 1.38 billion parameters, then built a web app to chat with it.</p>
         <div className="actions">

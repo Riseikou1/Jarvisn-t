@@ -1,0 +1,1 @@
+{"stage": "chat", "checkpoint_step": 467, "prompt": "Explain gravity in one sentence.", "temperature": 0, "max_new_tokens": 32, "generated_tokens": 32, "response": "Gravity is a fundamental force of nature that causes objects with mass to attract each other, resulting in the phenomenon of weight and the structure of the universe as we", "local_elapsed_seconds": 4.961}
