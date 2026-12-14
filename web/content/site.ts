@@ -10,6 +10,7 @@ export const siteConfig = {
   portfolio: "https://portfolio-quinx.vercel.app",
   linkedin: "https://www.linkedin.com/in/temuujin-gerelt-och/",
   resume: "/temuujin_resume.pdf",
+  projectPortfolio: "/Jarvisnt-Portfolio.pdf",
   creatorBio:
     "I'm Temuujin, a university student focused on artificial intelligence and software engineering. I built Jarvisn't to learn what it actually takes to build and train a language model rather than treating modern AI as a black box.",
   status: [
